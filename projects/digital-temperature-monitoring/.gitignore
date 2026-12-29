@@ -1,0 +1,19 @@
+# Keil / compiler generated output
+*.obj
+*.o
+*.abs
+*.hex
+*.bin
+*.lst
+*.m51
+*.map
+*.bak
+
+# Proteus temporary / backup files (keep the actual project files)
+*.tmp
+*.log
+
+# Editor / operating system files
+.vscode/
+.DS_Store
+Thumbs.db
