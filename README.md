@@ -1,45 +1,30 @@
-# Vishnu Rokkam — Embedded Systems Portfolio
+# Embedded Systems Projects — Vishnu Rokkam
 
-A responsive personal portfolio website highlighting my learning journey in Electronics and Communication Engineering, embedded development and microcontroller-based projects.
+This repository is dedicated to the Embedded Systems projects I showcase in my portfolio. It contains project source code, circuit diagrams, simulation files, documentation and development notes.
 
-## Live website
-After enabling GitHub Pages, the site will be available at:
-`https://rokkamvishnu13.github.io/Embedded-system-portfolio/`
+## Projects
 
-## Featured project
-
-### Digital Temperature Monitoring System using AT89C51
+### 1. Digital Temperature Monitoring System using AT89C51
 **Status:** In development
 
-A temperature monitoring project concept using:
-- AT89C51 (8051-family microcontroller)
-- LM35 temperature sensor
-- ADC0804 analog-to-digital converter
-- 16×2 LCD display
-- LED and buzzer for a high-temperature alert
-- Embedded C, Keil µVision and Proteus
+A temperature monitoring project using an AT89C51 (8051-family) microcontroller.
 
-The AT89C51 does not include an internal ADC, so the design uses an external ADC0804 to convert the LM35's analog output. The project is still being developed; simulation and hardware results will be added after testing.
+**Main components:** LM35 temperature sensor, ADC0804 analog-to-digital converter, AT89C51, 16×2 LCD, LED and buzzer alert.
 
-## Skills and tools
-- C and Embedded C
-- 8051 / AT89C51 microcontroller fundamentals
-- Keil µVision and Proteus
-- Git, GitHub and Visual Studio Code
+**Tools and language:** Embedded C, Keil µVision and Proteus.
 
-## Website files
-- `index.html` — page structure and portfolio content
-- `style.css` — responsive visual design
-- `script.js` — mobile navigation and current-year footer
+**Working concept:** The LM35 produces an analog voltage corresponding to temperature. Since the AT89C51 does not have a built-in ADC, the external ADC0804 converts the sensor output into digital data. The microcontroller processes the reading and is intended to display the temperature on the LCD. An LED and buzzer provide an alert when the configured threshold is exceeded.
 
-## Run locally
-1. Clone this repository.
-2. Open the folder in Visual Studio Code.
-3. Open `index.html` in a browser (or use the Live Server extension).
+Project documentation: [Digital Temperature Monitoring System](projects/digital-temperature-monitoring/README.md).
 
-## Contact
+> Development note: This project is not yet validated. Simulation screenshots, tested firmware and hardware results will be added after completion.
+
+## Repository structure
+
+- projects/digital-temperature-monitoring/ — project documentation and, as development progresses, source code, circuit files and results.
+
+More projects will be added as they are developed.
+
+## Profiles
 - GitHub: https://github.com/rokkamvishnu13
 - LinkedIn: https://www.linkedin.com/in/rokkam-vishnu-96a496364/
-
----
-Built by Vishnu Rokkam.
