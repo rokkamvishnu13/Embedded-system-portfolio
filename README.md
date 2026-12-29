@@ -1,30 +1,67 @@
-# Embedded Systems Projects — Vishnu Rokkam
+# ⚡ Embedded Systems Lab | Vishnu Rokkam
 
-This repository is dedicated to the Embedded Systems projects I showcase in my portfolio. It contains project source code, circuit diagrams, simulation files, documentation and development notes.
+<p align="center">
+  <b>Learning. Building. Testing. Improving.</b><br>
+  A growing collection of practical Embedded Systems projects.
+</p>
 
-## Projects
+<p align="center">
+  <img alt="Platform" src="https://img.shields.io/badge/Focus-Embedded%20Systems-0f766e?style=for-the-badge">
+  <img alt="Controller" src="https://img.shields.io/badge/MCU-8051%20%7C%20AT89C51-2563eb?style=for-the-badge">
+  <img alt="Status" src="https://img.shields.io/badge/Status-Learning%20in%20Public-f59e0b?style=for-the-badge">
+</p>
 
-### 1. Digital Temperature Monitoring System using AT89C51
-**Status:** In development
+Welcome! This repository is the **project workspace behind my Embedded Systems portfolio**. Each project will have its own folder containing source code, circuit design notes, simulation assets, documentation and test evidence.
 
-A temperature monitoring project using an AT89C51 (8051-family) microcontroller.
+> **A note about authenticity:** project status is stated honestly. Planned features are not presented as completed, and simulation or hardware results will only be added after they are actually tested.
 
-**Main components:** LM35 temperature sensor, ADC0804 analog-to-digital converter, AT89C51, 16×2 LCD, LED and buzzer alert.
+---
 
-**Tools and language:** Embedded C, Keil µVision and Proteus.
+## 🧭 Project index
 
-**Working concept:** The LM35 produces an analog voltage corresponding to temperature. Since the AT89C51 does not have a built-in ADC, the external ADC0804 converts the sensor output into digital data. The microcontroller processes the reading and is intended to display the temperature on the LCD. An LED and buzzer provide an alert when the configured threshold is exceeded.
+| # | Project | Controller / Core | Status |
+|---|---|---|---|
+| 01 | [Digital Temperature Monitoring System](projects/digital-temperature-monitoring/README.md) | AT89C51 · LM35 · ADC0804 | 🟡 In development |
 
-Project documentation: [Digital Temperature Monitoring System](projects/digital-temperature-monitoring/README.md).
+More projects will be added here as they are started.
 
-> Development note: This project is not yet validated. Simulation screenshots, tested firmware and hardware results will be added after completion.
+---
 
-## Repository structure
+## 🗂️ Repository map
 
-- projects/digital-temperature-monitoring/ — project documentation and, as development progresses, source code, circuit files and results.
+```text
+Embedded-system-portfolio/
+├── README.md
+└── projects/
+    └── digital-temperature-monitoring/
+        ├── README.md
+        ├── Source_Code/
+        ├── Circuit/
+        ├── Simulation/
+        ├── Hardware_Images/
+        └── Documentation/
+```
 
-More projects will be added as they are developed.
+Each project folder has its own guide explaining what belongs in each section.
 
-## Profiles
-- GitHub: https://github.com/rokkamvishnu13
-- LinkedIn: https://www.linkedin.com/in/rokkam-vishnu-96a496364/
+---
+
+## 🛠️ Current learning areas
+
+- C and Embedded C
+- 8051 microcontroller fundamentals
+- Sensors and ADC interfacing
+- LCD and GPIO interfacing
+- Keil µVision and Proteus
+- Git and GitHub
+
+These are learning and project areas, not claims that every topic is already mastered.
+
+---
+
+## 🔗 Connect
+
+- **GitHub:** [@rokkamvishnu13](https://github.com/rokkamvishnu13)
+- **LinkedIn:** [Vishnu Rokkam](https://www.linkedin.com/in/rokkam-vishnu-96a496364/)
+
+<p align="center"><sub>Built step by step — one working project at a time.</sub></p>
