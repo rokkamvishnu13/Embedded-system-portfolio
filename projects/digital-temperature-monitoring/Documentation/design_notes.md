@@ -1,32 +1,7 @@
-# Design Notes and Learning Log
+# Design Notes — Temperature Monitor
 
-Use this file to record the reasoning behind the circuit and firmware.
+AT89C51 has no built-in ADC, so LM35 analog output is digitized by ADC0804. The LCD is HD44780-compatible in 4-bit mode.
 
-## 1. Sensor and ADC
-- Sensor: LM35
-- Nominal output scale: 10 mV/°C
-- ADC: ADC0804, 8-bit
-- ADC input span/reference: **to be selected and verified**
-- Final temperature conversion equation: **to be derived after the ADC reference and wiring are fixed**
+LM35 nominal sensitivity is 10 mV/°C. With ADC0804 Vref/2=1.28 V, nominal full scale is 2.56 V and one 8-bit count is approximately 10 mV. Thus count ≈ °C only under this reference configuration. General conversion: Vin=count×Vfull_scale/255; temperature_C≈Vin/0.010. Calibrate actual reference and sensor.
 
-For a 0–5 V ADC input span, the ideal step is approximately 5/256 = 19.53 mV per count. With the LM35 nominal scale, that is approximately 1.95°C per count. This is a design estimate, not a measured accuracy figure.
-
-## 2. Microcontroller setup
-- MCU: AT89C51
-- Oscillator: proposed 11.0592 MHz; confirm component and timing choices against the design.
-- Supply: regulated 5 V; confirm requirements for every component.
-- Reset and decoupling: to be designed and checked.
-
-## 3. Pin mapping
-Pending. Record the selected port and pin for every ADC, LCD and alert signal in Circuit/pin_connections.md.
-
-## 4. Firmware modules
-- Initialization
-- ADC0804 conversion/read
-- Temperature calculation
-- LCD initialization and display
-- Threshold comparison
-- Alert output
-
-## 5. Engineering decisions and changes
-Add dated notes here as decisions are made and tested.
+Pin map: ADC D0-D7=P1.0-P1.7; /WR=P3.6; /RD=P3.7; /INTR=P3.2. LCD D4-D7=P2.4-P2.7; RS=P2.0; E=P2.1; RW=GND. Verify ADC0804 clock/control timing and LM35 supply from datasheets. Delay loops depend on oscillator/compiler. Reference tolerance, sensor tolerance, noise and wiring affect accuracy.
