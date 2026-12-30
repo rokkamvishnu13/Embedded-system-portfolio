@@ -1,74 +1,53 @@
-# ⚡ Embedded Systems Lab | Vishnu Rokkam
+# Embedded Systems Portfolio | Vishnu Rokkam
 
-<p align="center">
-  <b>Learning. Building. Testing. Improving.</b><br>
-  A growing collection of practical Embedded Systems projects.
-</p>
+<p align="center"><b>Learning by designing, programming, testing and documenting microcontroller systems.</b></p>
 
-<p align="center">
-  <img alt="Platform" src="https://img.shields.io/badge/Focus-Embedded%20Systems-0f766e?style=for-the-badge">
-  <img alt="Controller" src="https://img.shields.io/badge/MCU-8051%20%7C%20AT89C51-2563eb?style=for-the-badge">
-  <img alt="Status" src="https://img.shields.io/badge/Status-Learning%20in%20Public-f59e0b?style=for-the-badge">
-</p>
+This repository contains six embedded-systems projects across three MCU families. Each project is organized around its controller, peripheral interfaces, firmware and reproducible test procedure.
 
-Welcome! This repository is the **project workspace behind my Embedded Systems portfolio**. Each project has a dedicated folder for source code, circuit design notes, simulation assets, documentation and test evidence.
+## Project index
 
-> **A note about authenticity:** project status is stated honestly. Planned features are not presented as completed, and simulation or hardware results will only be added after they are actually tested.
+| MCU | Project | Core concepts |
+|---|---|---|
+| AT89C51 (8051) | [Digital Temperature Monitoring](projects/digital-temperature-monitoring/README.md) | LM35, ADC0804, LCD, polling |
+| AT89C51 (8051) | [Digital Password Door Lock](projects/digital-password-door-lock/README.md) | Matrix keypad, LCD, password logic, relay driver |
+| ATmega328P (AVR) | [Automatic Smart Irrigation](projects/automatic-smart-irrigation/README.md) | ADC, soil sensor, pump switching, hysteresis |
+| ATmega328P (AVR) | [Ultrasonic Parking Assistant](projects/ultrasonic-parking-assistant/README.md) | HC-SR04, timer measurement, distance, buzzer |
+| STM32F103C8T6 (Cortex-M3) | [Environmental Monitoring & Data Logger](projects/environmental-monitoring-data-logger/README.md) | I2C, BME280, SPI microSD, timestamped logging |
+| STM32F103C8T6 (Cortex-M3) | [DC Motor Speed Control](projects/dc-motor-speed-control/README.md) | PWM, H-bridge, encoder feedback, timer |
 
----
-
-## 🧭 Project index
-
-| # | Project | Controller / Core | Status |
-|---|---|---|---|
-| 01 | [Digital Temperature Monitoring System](projects/digital-temperature-monitoring/README.md) | AT89C51 · LM35 · ADC0804 | 🟡 In development |
-| 02 | [Digital Password-Based Door Lock System](projects/digital-password-door-lock/README.md) | AT89C51 · 4×4 Keypad · LCD · Servo | 🟡 Planned |
-
----
-
-## 🗂️ Repository map
+## Repository structure
 
 ```text
 Embedded-system-portfolio/
 ├── README.md
 └── projects/
     ├── digital-temperature-monitoring/
-    │   ├── README.md
-    │   ├── Source_Code/
-    │   ├── Circuit/
-    │   ├── Simulation/
-    │   ├── Hardware_Images/
-    │   └── Documentation/
-    └── digital-password-door-lock/
-        ├── README.md
-        ├── Source_Code/
-        ├── Circuit/
-        ├── Simulation/
-        ├── Hardware_Images/
-        └── Documentation/
+    ├── digital-password-door-lock/
+    ├── automatic-smart-irrigation/
+    ├── ultrasonic-parking-assistant/
+    ├── environmental-monitoring-data-logger/
+    └── dc-motor-speed-control/
 ```
 
-Each project folder has its own guide explaining what belongs in each section.
+Each project includes a design brief, component selection, connection plan, firmware entry point and test checklist. See its README before wiring or compiling.
 
----
+## Toolchains
 
-## 🛠️ Current learning areas
+- **AT89C51:** Keil C51 / µVision; Proteus may be used for simulation.
+- **ATmega328P:** AVR-GCC / avr-libc; Arduino Uno R3 is the development board, but firmware is written in C using AVR registers.
+- **STM32:** STM32CubeIDE, STM32CubeMX-generated initialization and STM32 HAL for STM32F103C8T6 Blue Pill.
 
-- C and Embedded C
-- 8051 microcontroller fundamentals
-- Sensors and ADC interfacing
-- Keypad and LCD interfacing
-- GPIO, timers and actuator control
-- Keil µVision and Proteus
-- Git and GitHub
+## Important implementation notes
 
-These are learning and project areas, not claims that every topic is already mastered.
+- Pin maps and peripheral configuration are project-specific; do not assume every module uses 5 V logic.
+- Use a transistor/MOSFET or suitable driver for pumps, relays and motors. Never power these loads directly from an MCU GPIO.
+- Use a flyback diode across DC relay coils and suitable motor-driver protection.
+- The STM32F103C8T6 is a 3.3 V MCU. Check module logic levels before connecting peripherals.
+- The firmware and test plans are engineering starting points. Only add measured results, hardware photographs or simulation screenshots after performing those tests. This repository does not claim unperformed hardware validation.
 
----
+## About
 
-## 🔗 Connect
+B.Tech Electronics and Communication Engineering student building practical foundations in C, microcontrollers, peripheral interfacing and embedded firmware.
 
-- **GitHub:** [@rokkamvishnu13](https://github.com/rokkamvishnu13)
-- **LinkedIn:** [Vishnu Rokkam](https://www.linkedin.com/in/rokkam-vishnu-96a496364/)
-
-<p align="center"><sub>Built step by step — one working project at a time.</sub></p>
+- GitHub: [@rokkamvishnu13](https://github.com/rokkamvishnu13)
+- LinkedIn: [Vishnu Rokkam](https://www.linkedin.com/in/rokkam-vishnu-96a496364/)
