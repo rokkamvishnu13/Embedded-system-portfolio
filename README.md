@@ -11,7 +11,7 @@
   <img alt="Status" src="https://img.shields.io/badge/Status-Learning%20in%20Public-f59e0b?style=for-the-badge">
 </p>
 
-Welcome! This repository is the **project workspace behind my Embedded Systems portfolio**. Each project will have its own folder containing source code, circuit design notes, simulation assets, documentation and test evidence.
+Welcome! This repository is the **project workspace behind my Embedded Systems portfolio**. Each project has a dedicated folder for source code, circuit design notes, simulation assets, documentation and test evidence.
 
 > **A note about authenticity:** project status is stated honestly. Planned features are not presented as completed, and simulation or hardware results will only be added after they are actually tested.
 
@@ -22,8 +22,7 @@ Welcome! This repository is the **project workspace behind my Embedded Systems p
 | # | Project | Controller / Core | Status |
 |---|---|---|---|
 | 01 | [Digital Temperature Monitoring System](projects/digital-temperature-monitoring/README.md) | AT89C51 · LM35 · ADC0804 | 🟡 In development |
-
-More projects will be added here as they are started.
+| 02 | [Digital Password-Based Door Lock System](projects/digital-password-door-lock/README.md) | AT89C51 · 4×4 Keypad · LCD · Servo | 🟡 Planned |
 
 ---
 
@@ -33,7 +32,14 @@ More projects will be added here as they are started.
 Embedded-system-portfolio/
 ├── README.md
 └── projects/
-    └── digital-temperature-monitoring/
+    ├── digital-temperature-monitoring/
+    │   ├── README.md
+    │   ├── Source_Code/
+    │   ├── Circuit/
+    │   ├── Simulation/
+    │   ├── Hardware_Images/
+    │   └── Documentation/
+    └── digital-password-door-lock/
         ├── README.md
         ├── Source_Code/
         ├── Circuit/
@@ -51,7 +57,8 @@ Each project folder has its own guide explaining what belongs in each section.
 - C and Embedded C
 - 8051 microcontroller fundamentals
 - Sensors and ADC interfacing
-- LCD and GPIO interfacing
+- Keypad and LCD interfacing
+- GPIO, timers and actuator control
 - Keil µVision and Proteus
 - Git and GitHub
 
