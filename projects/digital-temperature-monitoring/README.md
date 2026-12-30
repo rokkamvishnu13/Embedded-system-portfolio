@@ -1,58 +1,38 @@
-# Digital Temperature Monitoring System
+# 01 — Digital Temperature Monitoring System
 
-**Controller:** AT89C51 (8051)  
-**Sensor:** LM35  
-**ADC:** ADC0804  
-**Display:** 16×2 LCD (HD44780-compatible)
+**MCU:** AT89C51 (8051) · **Language/toolchain:** C / Keil C51  
+**Sensor:** LM35 · **ADC:** ADC0804 · **Display:** 16×2 HD44780 LCD
 
-## 1. Objective
-Measure ambient temperature using an LM35, convert its analog output through an ADC0804 and display the temperature in °C on a character LCD. The project demonstrates sensor conditioning, external ADC interfacing and parallel LCD control.
+## Objective
+Measure temperature from an LM35, convert the analog signal using an external ADC0804, and display the result. This project demonstrates why classic 8051 systems need external analog peripherals and how firmware coordinates sensor conversion and display updates.
 
-## 2. Block diagram
-```text
-LM35 -> ADC0804 -> AT89C51 -> 16x2 LCD
-                         -> optional over-temperature buzzer
-```
+## Architecture
+LM35 → ADC0804 → AT89C51 → 16×2 LCD
 
-## 3. Operating principle
-The LM35 produces approximately 10 mV/°C. ADC0804 converts the analog voltage to an 8-bit value. With Vref/2 configured for a 0–2.56 V range, one ADC count represents 10 mV, making the nominal conversion approximately 1 count per °C. Calibrate the actual system and document ADC reference and sensor tolerances.
-
-## 4. Suggested connections
-| Signal | AT89C51 / module |
+## Electrical connections
+| Signal | AT89C51 connection |
 |---|---|
 | ADC D0–D7 | P1.0–P1.7 |
-| ADC /WR | P3.6 |
-| ADC /RD | P3.7 |
-| ADC INTR | P3.2 |
-| ADC CS | GND (if permanently selected) |
+| ADC /WR, /RD, /INTR | P3.6, P3.7, P3.2 |
 | LCD D4–D7 | P2.4–P2.7 |
-| LCD RS, E | P2.0, P2.1 |
-| LCD RW | GND |
-| LM35 OUT | ADC0804 VIN+ |
-| LM35 GND / VS | GND / regulated supply per datasheet |
+| LCD RS, E, RW | P2.0, P2.1, GND |
+| LM35 OUT | ADC VIN+ |
+| ADC VIN− | GND |
 
-Connect ADC VIN− to GND for a unipolar measurement. Set Vref/2 to 1.28 V for the 0–2.56 V range. Confirm the ADC0804 clock circuit and control-signal polarity against its datasheet. Use a regulated supply and common ground.
+Set ADC0804 Vref/2 to 1.28 V for nominal 0–2.56 V full scale. Confirm the ADC clock network and control timing from its datasheet. Use a regulated supply and common ground.
 
-## 5. Firmware
-The `Source_Code/main.c` file is a Keil C51-oriented starter implementation for ADC readout and display. Confirm the oscillator frequency and delay constants for your board before use. The 8051 has no built-in ADC, so ADC0804 is an external peripheral.
+## Firmware and calculation
+Source: [Source_Code/main.c](Source_Code/main.c). The 8051 firmware initializes the LCD in 4-bit mode, starts ADC conversion, waits for completion with a bounded timeout, reads the ADC byte and updates the display. LM35 sensitivity is nominally 10 mV/°C. With the stated ADC reference, one count is approximately 10 mV, so the nominal count is approximately °C; use the general scaling equation if the reference differs.
 
-## 6. Build and test
-1. Create a Keil C51 project for AT89C51 and add `Source_Code/main.c`.
-2. Configure the correct oscillator and generate the HEX file.
-3. Wire the ADC, LM35 and LCD using the table above.
-4. Test with a known voltage at ADC VIN+ before connecting the sensor.
-5. Apply several stable temperatures and compare the display against a reference thermometer.
-6. Record raw ADC count, calculated temperature, reference reading and error.
+## Build
+1. Create an AT89C51 project in Keil µVision and add main.c.
+2. Set the oscillator to match the target board.
+3. Build and inspect compiler warnings.
+4. Verify ADC timing and LCD wiring before connecting the sensor.
+5. Recalibrate software delays for the actual oscillator/compiler.
 
-## 7. Test checklist
-- [ ] LCD initialization and stable text
-- [ ] ADC conversion changes with input voltage
-- [ ] Zero/low-voltage input produces plausible reading
-- [ ] LM35 readings respond to temperature changes
-- [ ] Calibration error recorded across multiple points
-- [ ] Power-up and sensor-disconnect behavior checked
+## Engineering considerations
+ADC reference tolerance, sensor tolerance, noise and wiring affect accuracy. ADC0804 has a conversion handshake and requires a valid clock. Software delays are oscillator-dependent. Do not treat the displayed value as a calibrated measurement until compared with a reference thermometer.
 
-## 8. Limitations and improvements
-ADC resolution and reference accuracy limit measurement precision. Add averaging, sensor fault detection, calibration offset/gain, alarm threshold with hysteresis and non-blocking timing in a later revision.
-
-**Validation status:** firmware/design documentation provided; hardware measurements must be performed and recorded by the builder.
+## Validation
+See [design notes](Documentation/design_notes.md) and [test record](Documentation/test_results.md). **Hardware validation: not yet recorded.** Add actual ADC counts, reference readings, error and dated photos after testing.

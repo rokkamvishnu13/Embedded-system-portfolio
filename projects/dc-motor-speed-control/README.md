@@ -1,44 +1,32 @@
-# DC Motor Speed Control
+# 06 — DC Motor Speed Control
 
-**Controller:** STM32F103C8T6 Blue Pill  
-**Drive:** H-bridge module such as TB6612FNG (preferred) or a correctly rated alternative  
-**Feedback:** quadrature/Hall encoder motor  
-**Control:** timer PWM with periodic speed measurement
+**MCU:** STM32F103C8T6 Blue Pill · **IDE:** STM32CubeIDE / HAL  
+**Driver:** TB6612FNG or correctly rated H-bridge · **Feedback:** quadrature/Hall encoder
 
 ## Objective
-Set a target motor speed and regulate motor drive using PWM. Encoder feedback allows measured RPM to be compared with the setpoint. A proportional controller is a suitable first implementation; add integral action only after stable measurement and tuning.
+Regulate a DC motor's speed using hardware PWM and encoder feedback. The controller compares target RPM with measured RPM and adjusts motor-driver duty cycle.
 
-## Block diagram
-```text
-Target RPM -> controller -> PWM -> H-bridge -> DC motor
-                 ^                         |
-                 +------ encoder feedback -+
-```
+## Architecture
+Target RPM → PI controller → PWM → H-bridge → DC motor  
+                     ↑                     ↓  
+                     └──── encoder feedback ┘
 
 ## Suggested pin assignment
 | Function | Blue Pill pin |
 |---|---|
-| PWM output (TIM2_CH1) | PA0 |
-| Encoder input A | PA6 / timer input (configure appropriate timer) |
-| Encoder input B | PA7 / timer input |
+| PWM TIM2_CH1 | PA0 |
+| Encoder TIM3_CH1/CH2 | PA6 / PA7 |
 | Driver direction A/B | PB0 / PB1 |
 | Driver standby | PB10 |
+| Emergency stop (active low) | PB12 |
 
-Pin mapping depends on timer remap and selected encoder. Verify alternate-function mapping in the STM32F103 reference manual and CubeMX. Do not connect a motor directly to MCU pins. Use a separate motor supply, common logic ground and a driver rated for motor stall current. Add decoupling and suppression.
+Keep TIM3 on its default pin mapping (no remap) if using PA6/PA7. Verify CubeMX alternate-function mapping before wiring. Use a separate motor supply, common ground and a driver rated above stall current. Never connect a motor directly to an MCU pin.
 
-## Control concept
-Generate PWM using a hardware timer. Count encoder pulses during a fixed sampling window and calculate RPM using the encoder pulses per revolution (PPR) and any gearbox ratio. Compare measured RPM with target RPM and adjust duty cycle with a bounded controller. Define safe duty limits and stop the motor on invalid feedback or emergency stop.
+## Control principle
+Measure encoder count over a fixed sample interval. RPM = delta_counts × 60 / (effective counts per revolution × sample_seconds). Determine whether the encoder datasheet gives pulses per channel, cycles or decoded counts. Start with open-loop low duty, tune proportional control, then add bounded integral action. Stop on emergency input or invalid feedback.
 
-## Build and test
-Create a CubeIDE project for STM32F103C8Tx. Configure PWM timer, encoder/timer input and GPIO. Begin with motor disconnected and verify PWM with an oscilloscope/logic analyzer. Then test at low duty with a current-limited supply. Determine encoder PPR experimentally or from the motor datasheet before reporting RPM.
+## Build and integration
+Create a CubeIDE project for STM32F103C8Tx. Configure TIM2 PWM, TIM3 encoder mode, GPIO direction/standby and emergency-stop input. See [integration guide](Documentation/integration_guide.md) for a baseline timer configuration and validation steps. Current main.c is a peripheral integration scaffold; CubeMX-generated initialization and verified encoder CPR are required before a complete build/test.
 
-## Test checklist
-- [ ] PWM frequency and duty cycle verified
-- [ ] Direction control verified with motor unloaded
-- [ ] Encoder count changes with shaft rotation
-- [ ] RPM calculation checked against tachometer
-- [ ] Duty output remains within safe limits
-- [ ] Motor stops on emergency input or invalid feedback
-- [ ] Controller response tested at several setpoints
-
-**Validation status:** control architecture and CubeIDE integration outline provided; timer mapping, encoder calibration and controller tuning require board-level validation.
+## Validation
+Verify PWM frequency/duty with a scope, encoder count with motor disconnected, RPM against a tachometer and current at several loads. **Hardware validation: not yet recorded.**

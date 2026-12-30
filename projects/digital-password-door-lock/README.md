@@ -1,22 +1,17 @@
-# Digital Password-Based Door Lock
+# 02 — Digital Password-Based Door Lock
 
-**Controller:** AT89C51  
-**Input:** 4×4 matrix keypad  
-**Feedback:** 16×2 LCD and buzzer  
-**Actuator:** relay module or solenoid lock through a transistor/MOSFET driver
+**MCU:** AT89C51 (8051) · **Language/toolchain:** C / Keil C51  
+**Input:** 4×4 matrix keypad · **Feedback:** 16×2 LCD and buzzer  
+**Actuator:** relay/solenoid through external transistor or MOSFET driver
 
-## 1. Objective
-Accept a fixed-length PIN from a matrix keypad, compare it with the configured demo PIN and control a lock output. Display prompts and access status on the LCD.
+## Objective
+Collect a four-digit PIN, mask the entered digits, allow clear/submit actions and control a lock-driver output for a bounded interval after a correct PIN. Wrong attempts trigger audible feedback and a basic delay after repeated failures.
 
-## 2. Block diagram
-```text
-4x4 Keypad -> AT89C51 -> LCD
-                    -> buzzer
-                    -> transistor/relay driver -> electric latch
-```
+## Architecture
+4×4 keypad → AT89C51 → LCD / buzzer / lock-driver stage
 
-## 3. Suggested pin map
-| Signal | AT89C51 pin |
+## Pin assignment
+| Signal | MCU pin |
 |---|---|
 | Keypad rows R0–R3 | P1.0–P1.3 |
 | Keypad columns C0–C3 | P1.4–P1.7 |
@@ -25,30 +20,23 @@ Accept a fixed-length PIN from a matrix keypad, compare it with the configured d
 | Lock driver input | P3.0 |
 | Buzzer driver input | P3.1 |
 
-LCD RW is tied to GND. The lock is driven through a suitable transistor/MOSFET and relay/solenoid driver, never directly from the MCU pin. Add a flyback diode across a DC inductive coil. Provide a separate correctly rated supply for the actuator and connect grounds appropriately.
+LCD RW is tied to GND. Never connect a relay coil or solenoid directly to an MCU pin. Use a rated driver, external actuator supply and flyback diode for a DC inductive coil.
 
-## 4. Logic
-1. Display a PIN prompt.
-2. Scan keypad with row/column drive and debounce each key.
-3. Collect the configured number of digits; allow clear and enter keys.
-4. Compare the entered PIN with the demo PIN.
-5. On match, pulse the lock output for a short configured interval and show access granted.
-6. On mismatch, keep the lock de-energized and sound an alert.
-7. Return to the locked state after every attempt.
+## Firmware behavior
+Source: [Source_Code/main.c](Source_Code/main.c).
+- Rows are driven one at a time and columns are sampled.
+- A short delay is used for basic debounce.
+- Numeric keys are collected; '*' clears and '#' submits.
+- Entered digits are shown as asterisks.
+- Correct PIN pulses the lock output for two seconds.
+- Three incorrect attempts trigger a ten-second demonstration delay.
 
-## 5. Security note
-This is an educational access-control prototype, not a production security device. A PIN stored in firmware is extractable and can be discovered from public source. Change the demo PIN before local testing, never publish a real credential, add rate limiting and tamper handling, and use a certified lock/controller for real premises. AT89C51 does not provide general-purpose data EEPROM for user-editable persistent PIN storage.
+The public demo PIN is 2580. Change it only in a private local test copy; do not publish a real credential.
 
-## 6. Build and test
-Create a Keil C51 project, compile the source and test first with LEDs or a logic probe on the lock-driver output. Verify that wrong PINs never energize the actuator. Then test keypad debounce, clear/enter behavior, lock pulse duration and power-loss default state. Record results only after running tests.
+## Build and test
+Create an AT89C51 Keil C51 project, add main.c, set the oscillator, compile and review warnings. Test first with LEDs/logic probe on the driver outputs. Verify key mapping, debounce, clear/submit, wrong-PIN behavior, reset state and pulse duration before connecting an actuator.
 
-## 7. Test checklist
-- [ ] Every keypad key maps to the intended symbol
-- [ ] Key bounce does not create duplicate digits
-- [ ] Correct PIN activates output for bounded duration
-- [ ] Incorrect PIN leaves lock output inactive
-- [ ] Clear and enter keys work
-- [ ] Power-up defaults to locked
-- [ ] Driver and actuator supply remain within ratings
+## Security boundary
+This is an educational access-control prototype, not a production lock. The PIN is stored in firmware and can be extracted. AT89C51 does not provide general-purpose user EEPROM. Production access control requires secure credential storage, stronger authentication, tamper handling and a certified controller.
 
-**Validation status:** design and firmware entry point provided; hardware security and actuator behavior require physical validation.
+See [design notes](Documentation/design_notes.md) and [test plan](Documentation/test_plan.md). **Hardware validation: not yet recorded.**

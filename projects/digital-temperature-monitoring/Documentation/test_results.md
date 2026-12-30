@@ -1,19 +1,16 @@
-# Validation Record
+# Test Plan and Results
 
-**Status: Not yet hardware-validated.** This is an evidence template, not a report of completed tests.
+**Current status: Not yet tested.** Fill the result column only after performing the test.
 
-| Test | Procedure | Expected result | Actual |
-|---|---|---|---|
-| LCD startup | Power-cycle | Stable readable text | Not run |
-| ADC handshake | Probe /WR, /RD, /INTR | Conversion follows datasheet timing | Not run |
-| ADC sweep | Apply known DC input | Count increases monotonically | Not run |
-| Temperature | Compare LM35 with reference thermometer | Error recorded at stable points | Not run |
-| Fault handling | Disconnect sensor / ADC signal | Firmware remains responsive | Not run |
+| ID | Test | Procedure | Expected observation | Actual result / evidence |
+|---|---|---|---|---|
+| T01 | Power and reset | Apply the designed supply and reset the MCU | MCU starts in a known state | Pending |
+| T02 | ADC input | Apply known test voltages within the selected ADC range | Digital count changes consistently | Pending |
+| T03 | Temperature conversion | Compare calculated value with known LM35 input conditions | Calculation follows configured scale | Pending |
+| T04 | LCD | Run display routine | Readable temperature output | Pending |
+| T05 | Alert below threshold | Apply a value below configured threshold | Alert remains inactive | Pending |
+| T06 | Alert above threshold | Apply a value above configured threshold | LED and buzzer activate as designed | Pending |
+| T07 | Stability | Run monitoring for a chosen duration | No unexpected resets or display failures | Pending |
 
-| Test point | ADC count | Calculated °C | Reference °C | Error °C |
-|---|---:|---:|---:|---:|
-| 1 | — | — | — | — |
-| 2 | — | — | — | — |
-| 3 | — | — | — | — |
-
-Add genuine dated photos, simulation captures and raw measurements only after testing.
+## Evidence log
+Add date, circuit/firmware revision, test setup, observations and screenshot/photo links for each completed test. Do not enter assumed or illustrative values as measured results.

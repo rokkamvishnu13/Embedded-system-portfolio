@@ -1,28 +1,32 @@
-/* ATmega328P @16 MHz, AVR-GCC. TRIG=PB1/D9, ECHO=PB0/D8, buzzer=PD3/D3.
- * Timer1 prescaler 8 => 0.5 us/tick. Buzzer driver required if load current is high.
+/* ATmega328P @ 16 MHz, AVR-GCC / avr-libc.
+ * HC-SR04 TRIG=PB1, ECHO=PB0, buzzer=PD3.
  */
 #define F_CPU 16000000UL
 #include <avr/io.h>
 #include <util/delay.h>
 #include <stdint.h>
-#define ECHO_TIMEOUT_US 30000UL
-static void timer1_init(void){TCCR1A=0;TCCR1B=(1<<CS11);}
-static uint16_t measure_echo(void){
- uint32_t timeout=ECHO_TIMEOUT_US;
- while(!(PINB&(1<<PB0))&&timeout){_delay_us(1);timeout--;}
- if(!timeout)return 0;
- TCNT1=0;timeout=ECHO_TIMEOUT_US;
- while((PINB&(1<<PB0))&&timeout){_delay_us(1);timeout--;}
- if(!timeout)return 0;
- return TCNT1;
+static void timer1_init(void){TCCR1A=0; TCCR1B=(1<<CS11);}
+static uint16_t echo_ticks(void){
+    uint32_t timeout=60000UL;
+    while(!(PINB&(1<<PB0)) && timeout>0){timeout--; _delay_us(1);}
+    if(!(PINB&(1<<PB0))) return 0; /* no rising edge */
+    TCNT1=0; timeout=60000UL;
+    while((PINB&(1<<PB0)) && timeout>0) timeout--;
+    if(PINB&(1<<PB0)) return 0; /* echo stuck high */
+    return TCNT1;
 }
-static void beep(uint16_t interval){PORTD|=(1<<PD3);_delay_ms(35);PORTD&=~(1<<PD3);while(interval>35){_delay_ms(1);interval--;}}
 int main(void){
- uint16_t ticks,cm;DDRB|=(1<<DDB1);DDRB&=~(1<<DDB0);DDRD|=(1<<DDD3);
- PORTB&=~(1<<PB1);PORTD&=~(1<<PD3);timer1_init();
- for(;;){PORTB|=(1<<PB1);_delay_us(12);PORTB&=~(1<<PB1);ticks=measure_echo();
-  if(!ticks){PORTD&=~(1<<PD3);_delay_ms(100);continue;}
-  cm=ticks/116U; /* cm = echo_us/58; timer tick is 0.5 us. */
-  if(cm<10U)beep(90);else if(cm<25U)beep(220);else if(cm<50U)beep(500);else{PORTD&=~(1<<PD3);_delay_ms(100);}
- }
+    uint16_t ticks, cm;
+    DDRB|=(1<<DDB1); DDRB&=~(1<<DDB0); DDRD|=(1<<DDD3);
+    PORTB&=~(1<<PB1); PORTD&=~(1<<PD3); timer1_init();
+    for(;;){
+        PORTB|=(1<<PB1); _delay_us(12); PORTB&=~(1<<PB1);
+        ticks=echo_ticks();
+        if(ticks==0){PORTD&=~(1<<PD3); _delay_ms(100); continue;}
+        cm=ticks/116u; /* Timer1 tick=0.5 us; distance cm=t_us/58 */
+        if(cm<10) {PORTD^=(1<<PD3); _delay_ms(60);}
+        else if(cm<25) {PORTD^=(1<<PD3); _delay_ms(180);}
+        else if(cm<50) {PORTD^=(1<<PD3); _delay_ms(450);}
+        else {PORTD&=~(1<<PD3); _delay_ms(100);}
+    }
 }

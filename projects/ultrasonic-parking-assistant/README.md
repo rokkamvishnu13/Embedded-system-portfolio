@@ -1,32 +1,35 @@
-# Ultrasonic Parking Assistant
+# 04 — Ultrasonic Parking Assistant
 
-**Controller:** ATmega328P on Arduino Uno R3  
-**Sensor:** HC-SR04  
-**Feedback:** piezo buzzer
+**MCU:** ATmega328P on Arduino Uno R3 · **Language/toolchain:** AVR-GCC / avr-libc  
+**Sensor:** HC-SR04 · **Feedback:** piezo buzzer
 
 ## Objective
-Measure the distance to an obstacle using ultrasonic echo time and provide an audible warning whose repetition rate increases as the object approaches.
+Measure obstacle distance from the HC-SR04 ECHO pulse and increase the audible warning rate as an object approaches.
 
 ## Pin map
-| HC-SR04 / buzzer | Uno |
-|---|---|
-| TRIG | D9 / PB1 |
-| ECHO | D8 / PB0 |
-| Buzzer driver/signal | D3 / PD3 |
+| Signal | Uno pin | MCU pin |
+|---|---|---|
+| TRIG | D9 | PB1 |
+| ECHO | D8 | PB0 |
+| Buzzer | D3 | PD3 |
 
-HC-SR04 is commonly powered from 5 V and its ECHO output is 5 V, which is compatible with a 5 V ATmega328P input. Check the exact module. Use a transistor for a buzzer that exceeds GPIO current limits.
+HC-SR04 is typically powered from 5 V and returns a 5 V ECHO signal; verify the exact module. Use a transistor driver if the buzzer current exceeds GPIO limits.
 
-## Measurement
-Send a trigger pulse of at least 10 µs. Measure ECHO high duration with Timer1. Approximate distance in cm as echo_time_us / 58 at room temperature. Timeout the measurement if no echo arrives; do not let the firmware hang.
+## Measurement principle
+Send a trigger pulse of at least 10 µs. Timer1 runs at 16 MHz / 8 = 2 MHz, so each timer tick is 0.5 µs. Approximate distance in cm is echo_time_us / 58, equivalent to timer_ticks / 116. The firmware bounds both ECHO-edge waits; a timeout is treated as no valid reading.
 
-## Build and tests
-Build using AVR-GCC for ATmega328P at 16 MHz. Verify pulse timing with an oscilloscope/logic analyzer if available. Test with a flat target at measured distances and record error. Check no-echo, near-field and out-of-range behavior.
+## Alert bands
+- Under 10 cm: fastest beep interval.
+- 10–24 cm: medium interval.
+- 25–49 cm: slow interval.
+- 50 cm or more / no echo: buzzer off.
 
-## Test checklist
-- [ ] Trigger pulse width meets module requirement
-- [ ] Echo timeout returns safely
-- [ ] Distance estimate compared against ruler
-- [ ] Buzzer warning increases as distance decreases
-- [ ] No false continuous alarm when no echo is received
+## Build
+Compile for ATmega328P at 16 MHz:
+`avr-gcc -mmcu=atmega328p -DF_CPU=16000000UL -Os -Wall -Wextra -o parking.elf Source_Code/main.c`
+Check timer pulse timing with a scope/logic analyzer where available.
 
-**Validation status:** firmware entry point and test plan provided; distance accuracy must be measured on the assembled system.
+## Limitations
+Target angle/material, acoustic reflections, temperature and the sensor dead zone affect distance. This is an educational proximity alert, not an automotive safety device.
+
+See [design notes](Documentation/design_notes.md) and [test plan](Documentation/test_plan.md). **Hardware validation: not yet recorded.**
