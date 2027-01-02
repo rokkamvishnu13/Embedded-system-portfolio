@@ -1,4 +1,4 @@
-# Embedded Systems Portfolio | Vishnu Rokkam
+# Embedded projects list | Vishnu Rokkam
 
 <p align="center"><b>Learning by designing, programming, testing and documenting microcontroller systems.</b></p>
 
